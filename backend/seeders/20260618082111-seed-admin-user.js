@@ -5,6 +5,8 @@ module.exports = {
   async up(queryInterface) {
     const passwordHash = await bcrypt.hash('Admin@123456', 12);
 
+    await queryInterface.bulkDelete('users', { email: 'admin@cinema.com' });
+
     await queryInterface.bulkInsert('users', [
       {
         email: 'admin@cinema.com',

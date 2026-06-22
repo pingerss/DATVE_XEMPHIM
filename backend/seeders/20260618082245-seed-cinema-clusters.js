@@ -4,6 +4,7 @@ module.exports = {
   async up(queryInterface) {
     await queryInterface.bulkInsert('cinema_clusters', [
       {
+        id: 1,
         name: 'CGV Vincom Center Bà Triệu',
         slug: 'cgv-vincom-center-ba-trieu',
         address: '191 Bà Triệu, Hai Bà Trưng',
@@ -18,6 +19,7 @@ module.exports = {
         updated_at: new Date(),
       },
       {
+        id: 2,
         name: 'Lotte Cinema Landmark 81',
         slug: 'lotte-cinema-landmark-81',
         address: '720A Điện Biên Phủ, Bình Thạnh',
@@ -36,6 +38,7 @@ module.exports = {
     // Tạo phòng chiếu cho cụm 1
     await queryInterface.bulkInsert('rooms', [
       {
+        id: 1,
         cluster_id: 1,
         name: 'Phòng 1',
         type: '2D',
@@ -44,6 +47,7 @@ module.exports = {
         is_active: true,
       },
       {
+        id: 2,
         cluster_id: 1,
         name: 'Phòng IMAX',
         type: 'IMAX',
