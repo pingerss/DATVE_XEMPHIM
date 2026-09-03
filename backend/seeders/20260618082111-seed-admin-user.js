@@ -5,7 +5,9 @@ module.exports = {
   async up(queryInterface) {
     const passwordHash = await bcrypt.hash('Admin@123456', 12);
 
+    await queryInterface.sequelize.query('SET FOREIGN_KEY_CHECKS = 0;');
     await queryInterface.bulkDelete('users', { email: 'admin@cinema.com' });
+    await queryInterface.sequelize.query('SET FOREIGN_KEY_CHECKS = 1;');
 
     await queryInterface.bulkInsert('users', [
       {
@@ -13,7 +15,7 @@ module.exports = {
         phone: '0901234567',
         full_name: 'Super Admin',
         password_hash: passwordHash,
-        role: 'admin',
+        role: 'dev',
         oauth_provider: 'local',
         is_active: true,
         is_verified: true,
@@ -24,6 +26,8 @@ module.exports = {
   },
 
   async down(queryInterface) {
+    await queryInterface.sequelize.query('SET FOREIGN_KEY_CHECKS = 0;');
     await queryInterface.bulkDelete('users', { email: 'admin@cinema.com' });
+    await queryInterface.sequelize.query('SET FOREIGN_KEY_CHECKS = 1;');
   }
 };

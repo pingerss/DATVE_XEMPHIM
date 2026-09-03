@@ -1,0 +1,29 @@
+{
+  // ─── Fix "Notify file events failed" ────────────────────
+  // Loại bỏ các thư mục lớn khỏi file watcher
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.git/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/.next/**": true,
+    "**/uploads/**": true,
+    "**/.cache/**": true
+  },
+
+  // Loại bỏ khỏi search
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.next": true,
+    "**/uploads": true,
+    "**/*.lock": true
+  },
+
+  // Loại bỏ khỏi file explorer (tùy chọn, bỏ comment nếu muốn ẩn)
+  "files.exclude": {
+    "**/.git": true,
+    "**/node_modules": false
+  }
+}

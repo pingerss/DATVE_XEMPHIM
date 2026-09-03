@@ -1,0 +1,38 @@
+======================================================================================================================================================
+                                                   DANH SÁCH TÀI KHOẢN DỮ LIỆU MẪU 10 TỈNH THÀNH
+                                                          (MẬT KHẨU CHUNG: password123)
+======================================================================================================================================================
+
++-------------------+------------------------------------+-----------------------------------+--------------------------+--------------------------+
+| TỈNH THÀNH        | QUẢN LÝ CỤM                        | QUẢN LÝ RẠP                       | NHÂN VIÊN RẠP            | TÊN RẠP LIÊN KẾT         |
++-------------------+------------------------------------+-----------------------------------+--------------------------+--------------------------+
+| Hà Nội            | manager.cluster.hanoi@cinema.vn    |  manager.cinema.hanoi@cinema.vn   | staff.hanoi@cinema.vn    | CGV Vincom Bà Triệu      |
+| TP. Hồ Chí Minh   | manager.cluster.hcm@cinema.vn      | manager.cinema.hcm@cinema.vn      | staff.hcm@cinema.vn      | Lotte Landmark 81        |
+| Đà Nẵng           | manager.cluster.danang@cinema.vn   | manager.cinema.danang@cinema.vn   | staff.danang@cinema.vn   | CGV Vincom Đà Nẵng       |
+| Hải Phòng         | manager.cluster.haiphong@cinema.vn | manager.cinema.haiphong@cinema.vn | staff.haiphong@cinema.vn | CGV Imperia Hải Phòng    |
+| Cần Thơ           | manager.cluster.cantho@cinema.vn   | manager.cinema.cantho@cinema.vn   | staff.cantho@cinema.vn   | Lotte Ninh Kiều Cần Thơ  |
+| Khánh Hòa         | manager.cluster.nhatrang@cinema.vn | manager.cinema.nhatrang@cinema.vn | staff.nhatrang@cinema.vn | Lotte Nha Trang Trần Phú |
+| Thừa Thiên Huế    | manager.cluster.hue@cinema.vn      | manager.cinema.hue@cinema.vn      | staff.hue@cinema.vn      | BHD Star Vincom Huế      |
+| Bà Rịa - Vũng Tàu | manager.cluster.vungtau@cinema.vn  | manager.cinema.vungtau@cinema.vn  | staff.vungtau@cinema.vn  | Lotte Vũng Tàu           |
+| Đồng Nai          | manager.cluster.bienhoa@cinema.vn  | manager.cinema.bienhoa@cinema.vn  | staff.bienhoa@cinema.vn  | CGV Pegasus Biên Hòa     |
+| Đắk Lắk           | manager.cluster.bmt@cinema.vn      | manager.cinema.bmt@cinema.vn      | staff.bmt@cinema.vn      | CGV Ban Me Thuot         |
++-------------------+------------------------------------+-----------------------------------+--------------------------+--------------------------+
+
+
+
+Ngân hàng	NCB  
+Số thẻ	9704198526191432198
+Tên chủ thẻ	NGUYEN VAN A
+Ngày phát hành	07/15
+Mật khẩu OTP	123456
+
+duyphamkobiet0909@gmail.com
+
+
+ duyphamkobiet123@gmail.com
+
+ Tài khoản demo
+Dev: dev@cinema.vn
+Investor: investor@cinema.vn
+Manager: manager1@cinema.vn
+Mật khẩu: Dev@123456

@@ -2,6 +2,13 @@
 
 module.exports = {
   async up(queryInterface) {
+    await queryInterface.sequelize.query('SET FOREIGN_KEY_CHECKS = 0;');
+    await queryInterface.bulkDelete('screenings', null, {});
+    await queryInterface.bulkDelete('fnb_items', null, {});
+    await queryInterface.bulkDelete('fnb_categories', null, {});
+    await queryInterface.bulkDelete('movies', null, {});
+    await queryInterface.sequelize.query('SET FOREIGN_KEY_CHECKS = 1;');
+
     await queryInterface.bulkInsert('movies', [
       {
         id: 1,
@@ -133,6 +140,84 @@ module.exports = {
         created_at: new Date(),
         updated_at: new Date(),
       },
+      {
+        id: 6,
+        title: 'Những Mảnh Ghép Cảm Xúc 2',
+        title_en: 'Inside Out 2',
+        slug: 'inside-out-2',
+        genre: 'Hoạt hình',
+        sub_genre: 'Gia đình, Phiêu lưu',
+        duration_min: 96,
+        description: 'Từng bước bước vào tuổi dậy thì, tâm trí Riley bất ngờ trải qua một cuộc nâng cấp lớn với sự xuất hiện của những Cảm xúc mới đầy rắc rối.',
+        director: 'Kelsey Mann',
+        actors: 'Amy Poehler, Maya Hawke, Kensington Tallman',
+        country: 'Mỹ',
+        language: 'Tiếng Việt (Lồng tiếng)',
+        age_limit: 0,
+        trailer_url: 'https://www.youtube.com/embed/LEjhY15eCx0',
+        poster_url: 'https://image.tmdb.org/t/p/w500/vpnVM1BwYLdfuNWTX86Z6wZ58s3.jpg',
+        banner_url: 'https://image.tmdb.org/t/p/original/stKGOmbu6uQA6G10j1nclv31UX5.jpg',
+        imdb_rating: 7.7,
+        avg_rating: 0,
+        review_count: 0,
+        status: 'now_showing',
+        release_date: '2024-06-14',
+        end_date: '2026-12-31',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        id: 7,
+        title: 'Oppenheimer',
+        title_en: 'Oppenheimer',
+        slug: 'oppenheimer',
+        genre: 'Tiểu sử',
+        sub_genre: 'Chính kịch, Lịch sử',
+        duration_min: 180,
+        description: 'Câu chuyện về nhà vật lý lý thuyết J. Robert Oppenheimer, người dẫn đầu dự án Manhattan chế tạo ra quả bom nguyên tử đầu tiên cho nhân loại.',
+        director: 'Christopher Nolan',
+        actors: 'Cillian Murphy, Emily Blunt, Matt Damon, Robert Downey Jr.',
+        country: 'Mỹ',
+        language: 'Tiếng Anh (Phụ đề)',
+        age_limit: 18,
+        trailer_url: 'https://www.youtube.com/embed/uYPbbEGmyGM',
+        poster_url: 'https://image.tmdb.org/t/p/w500/8Gxv2wY4uvYirj79DSazZ5C6p2n.jpg',
+        banner_url: 'https://image.tmdb.org/t/p/original/fm61vm105Zzb36oI6FTsq6eq30I.jpg',
+        imdb_rating: 8.9,
+        avg_rating: 0,
+        review_count: 0,
+        status: 'now_showing',
+        release_date: '2023-07-21',
+        end_date: '2026-12-31',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        id: 8,
+        title: 'Người Nhện: Du Hành Vũ Trụ Nhện',
+        title_en: 'Spider-Man: Across the Spider-Verse',
+        slug: 'spider-man-across-the-spider-verse',
+        genre: 'Hoạt hình',
+        sub_genre: 'Hành động, Phiêu lưu',
+        duration_min: 140,
+        description: 'Miles Morales tái ngộ Gwen Stacy và dấn thân vào một cuộc phiêu lưu xuyên qua đa vũ trụ, nơi cậu gặp gỡ một liên minh Nhện chịu trách nhiệm bảo vệ sự tồn vong của thế giới.',
+        director: 'Joaquim Dos Santos, Kemp Powers',
+        actors: 'Shameik Moore, Hailee Steinfeld, Oscar Isaac',
+        country: 'Mỹ',
+        language: 'Tiếng Anh (Phụ đề)',
+        age_limit: 13,
+        trailer_url: 'https://www.youtube.com/embed/cqGjhVJWtEg',
+        poster_url: 'https://image.tmdb.org/t/p/w500/8Vtbi7Su4o7n1Sxe8spnJj6146c.jpg',
+        banner_url: 'https://image.tmdb.org/t/p/original/35vSD44x4Z4uCE99544N5w5GD7V.jpg',
+        imdb_rating: 8.6,
+        avg_rating: 0,
+        review_count: 0,
+        status: 'now_showing',
+        release_date: '2023-06-02',
+        end_date: '2026-12-31',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
     ], {});
 
     // Seed F&B Categories & Items
@@ -206,67 +291,52 @@ module.exports = {
       },
     ], {});
 
-    // Seed suất chiếu mẫu cho phim 1 tại phòng 1
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    tomorrow.setHours(10, 0, 0, 0);
+    // Tạo danh sách screenings động cho 7 ngày tới
+    const screenings = [];
+    const movieIds = [1, 2, 3, 4, 5, 6, 7, 8];
+    const roomIds = [1, 3]; // room 1 (Hà Nội), room 3 (TP. Hồ Chí Minh)
 
-    const showtime2 = new Date(tomorrow);
-    showtime2.setHours(14, 0, 0, 0);
+    for (let dayOffset = 0; dayOffset < 7; dayOffset++) {
+      const date = new Date();
+      date.setDate(date.getDate() + dayOffset);
 
-    const showtime3 = new Date(tomorrow);
-    showtime3.setHours(19, 30, 0, 0);
+      // Suất chiếu tại các mốc giờ: 10:00, 14:00, 18:00, 21:00
+      const hours = [10, 14, 18, 21];
+      
+      hours.forEach((hour, idx) => {
+        const movieId = movieIds[(dayOffset * hours.length + idx) % movieIds.length];
+        
+        roomIds.forEach((roomId) => {
+          const startTime = new Date(date);
+          startTime.setHours(hour, 0, 0, 0);
 
-    const endtime1 = new Date(tomorrow);
-    endtime1.setHours(13, 1, 0, 0);
+          const endTime = new Date(startTime);
+          endTime.setHours(hour + 2, 30, 0, 0);
 
-    const endtime2 = new Date(tomorrow);
-    endtime2.setHours(17, 1, 0, 0);
+          screenings.push({
+            movie_id: movieId,
+            room_id: roomId,
+            start_time: startTime,
+            end_time: endTime,
+            base_price: hour >= 18 ? 120000 : 100000,
+            is_last_minute_deal: false,
+            status: 'scheduled',
+            created_at: new Date(),
+            updated_at: new Date(),
+          });
+        });
+      });
+    }
 
-    const endtime3 = new Date(tomorrow);
-    endtime3.setHours(22, 31, 0, 0);
-
-    await queryInterface.bulkInsert('screenings', [
-      {
-        movie_id: 1,
-        room_id: 1,
-        start_time: tomorrow,
-        end_time: endtime1,
-        base_price: 100000,
-        is_last_minute_deal: false,
-        status: 'scheduled',
-        created_at: new Date(),
-        updated_at: new Date(),
-      },
-      {
-        movie_id: 1,
-        room_id: 1,
-        start_time: showtime2,
-        end_time: endtime2,
-        base_price: 120000,
-        is_last_minute_deal: false,
-        status: 'scheduled',
-        created_at: new Date(),
-        updated_at: new Date(),
-      },
-      {
-        movie_id: 2,
-        room_id: 2,
-        start_time: showtime3,
-        end_time: endtime3,
-        base_price: 150000,
-        is_last_minute_deal: false,
-        status: 'scheduled',
-        created_at: new Date(),
-        updated_at: new Date(),
-      },
-    ], {});
+    await queryInterface.bulkInsert('screenings', screenings, {});
   },
 
   async down(queryInterface) {
+    await queryInterface.sequelize.query('SET FOREIGN_KEY_CHECKS = 0;');
     await queryInterface.bulkDelete('screenings', null, {});
     await queryInterface.bulkDelete('fnb_items', null, {});
     await queryInterface.bulkDelete('fnb_categories', null, {});
     await queryInterface.bulkDelete('movies', null, {});
+    await queryInterface.sequelize.query('SET FOREIGN_KEY_CHECKS = 1;');
   }
 };
